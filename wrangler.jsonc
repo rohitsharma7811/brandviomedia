@@ -1,0 +1,10 @@
+// Cloudflare Workers config: serves the static export in /out (built by `npm run build`).
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "brandviomedia",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./out",
+    "not_found_handling": "404-page"
+  }
+}
