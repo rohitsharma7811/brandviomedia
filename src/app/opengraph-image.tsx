@@ -3,6 +3,7 @@ import { ImageResponse } from "next/og";
 export const alt = "Brandvio Media — From Figma to a website that wins clients";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
+export const dynamic = "force-static";
 
 // preview card shown when the site link is shared on LinkedIn, WhatsApp, X, Slack…
 export default function Image() {
