@@ -1,7 +1,7 @@
 // Fill these in when ready; empty values are simply not rendered.
 export const SITE = {
   name: "Brandvio Media",
-  url: process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
+  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://www.brandviomedia.com").replace(/\/$/, ""),
   description:
     "Independent designer & developer with 13+ years of experience and 50+ websites delivered. Landing pages, Figma UI/UX design and end-to-end websites for clients worldwide.",
   email: "brandviom@gmail.com", // switch to hello@yourdomain.com once the domain is live
