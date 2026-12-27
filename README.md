@@ -29,8 +29,18 @@ To learn more about Next.js, take a look at the following resources:
 
 You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
 
-## Deploy on Vercel
+## Deploy (CI/CD)
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+The site is a static export (`out/`) served by a Cloudflare Worker (`wrangler.jsonc`). GitHub Actions ([.github/workflows/ci-cd.yml](.github/workflows/ci-cd.yml)) builds and deploys it:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+| Event | What runs |
+|---|---|
+| Pull request to `main` | lint, test, build |
+| Push to `dev` | lint, test, build, then a **preview** version on Cloudflare (alias `dev`). The live site is not touched. |
+| Push to `main` (merged PR) | lint, test, build, then **production** deploy to www.brandviomedia.com |
+
+Nothing deploys if lint, tests or the build fail.
+
+Usual flow: work on `dev`, push, check the preview URL from the run's log, then open a PR `dev` → `main` and merge it.
+
+Repository secrets needed: `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`.
