@@ -366,7 +366,7 @@ function cafe(mode){
  +(mode=='photo'||mode=='dup'?'.n{view-transition-name:coffee}':'')+(mode=='dup'?'.q{view-transition-name:coffee}':'');
  function mk(t,b){var u=URL.createObjectURL(new Blob(['<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>'+t+'</title><style>'+css+'</style><body>'+b],{type:'text/html'}));return u}
  var two=mk('Flat white','<a id="back" href="#">← Menu</a><div class="p b n"></div><h3>Flat white</h3>Double shot, silky milk.');
- var one=mk('Menu','<h3>Brewline Café</h3><div class="g"><a class="i" href="'+two+'"><span class="p n"></span>Flat white →</a><a class="i" href="'+two+'"><span class="p q"></span>Cortado</a></div>'.replace('<a class="i" href="'+two+'"><span class="p q"></span>Cortado</a>','<div class="i"><span class="p q"></span>Cortado</div>'));
+ var one=mk('Menu','<h3>Brewline Café</h3><div class="g"><a class="i" href="'+two+'"><span class="p n"></span>Flat white →</a><div class="i"><span class="p q"></span>Cortado</div></div>');
  urls=[one,two];
  fr.onload=function(){try{var b=fr.contentDocument.getElementById('back');if(b)b.href=one}catch(e){}};
  fr.contentWindow.location.replace(one);
